@@ -1,0 +1,56 @@
+name: Code & AI-BOM Lint
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install linters
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff yamllint check-jsonschema
+
+      - name: Lint Python code (Ruff)
+        run: |
+          if ls *.py **/*.py 1> /dev/null 2>&1; then
+            ruff check .
+            ruff format --check .
+          else
+            echo "No Python files found, skipping Ruff."
+          fi
+
+      - name: Validate JSON & AI-BOM syntax
+        run: |
+          python -m json.tool ai_bom.json > /dev/null
+          echo "ai_bom.json is valid JSON."
+
+      - name: Check required AI-BOM fields
+        run: |
+          python -c "
+          import json, sys
+          with open('ai_bom.json') as f:
+              data = json.load(f)
+          required = ['bomFormat', 'metadata', 'models', 'datasets']
+          missing = [k for k in required if k not in data]
+          if missing:
+              print(f'Missing required AI-BOM keys: {missing}')
+              sys.exit(1)
+          print('All required AI-BOM top-level keys present.')
+          "
+
+      - name: Lint YAML workflows
+        run: yamllint -d "{extends: relaxed, rules: {line-length: disable}}" .github/workflows/
