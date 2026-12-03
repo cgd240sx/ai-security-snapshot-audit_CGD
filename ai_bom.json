@@ -1,1 +1,56 @@
+{
+  "bomFormat": "AI-BOM",
+  "specVersion": "1.0",
+  "serialNumber": "urn:uuid:00000000-0000-0000-0000-000000000000",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T14:41:00Z",
+    "systemName": "[Project Name]",
+    "systemVersion": "0.1.0",
+    "owner": "[Team or Owner Name]",
+    "contact": "[security-or-ai-lead@example.com]",
+    "riskClassification": "Medium"
+  },
+  "models": [
+    {
+      "id": "model-primary-01",
+      "name": "[e.g., gpt-4o]",
+      "provider": "[e.g., OpenAI / Anthropic / HuggingFace]",
+      "version": "[e.g., 2024-08-06]",
+      "deploymentType": "API | Self-Hosted | Fine-Tuned",
+      "license": "[e.g., Commercial Proprietary / Apache-2.0]",
+      "purpose": "[Primary reasoning and response generation]",
+      "guardrails": [
+        "Input prompt injection filter",
+        "PII redaction middleware",
+        "System prompt boundary enforcement"
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "id": "dataset-rag-01",
+      "name": "[Internal Knowledge Base]",
+      "type": "RAG Vector Index | Fine-Tuning | Evaluation",
+      "source": "[S3 bucket / Confluence / Public dataset URL]",
+      "containsPII": false,
+      "dataRetentionPolicy": "[e.g., 30 days rolling / No zero-day retention]"
+    }
+  ],
+  "softwareDependencies": [
+    {
+      "name": "[e.g., langchain]",
+      "version": "[e.g., 0.3.0]",
+      "license": "MIT"
+    }
+  ],
+  "complianceAndEvaluation": {
+    "lastRedTeamDate": "YYYY-MM-DD",
+    "evaluationMetrics": {
+      "accuracyScore": "[e.g., 94.2% on golden dataset]",
+      "hallucinationRate": "[e.g., < 1.5%]"
+    },
+    "humanInTheLoop": true
+  }
+}
 
