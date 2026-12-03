@@ -21,49 +21,71 @@ AI Use Disclosure
 * **Primary Use Case:** [e.g., Customer support triage / Document extraction / Predictive analytics]
 * **Target Users:** [e.g., Internal analysts, End-users]
 * **Risk Tier:** [Low / Medium / High] (See `ai_bom.json` for compliance details)
+ 
+# Enterprise AI Security Snapshot Audit
+**System:** AI Customer Support Assistant  
+**Overall Risk Rating:** ![Moderate Risk](https://shields.io)
 
-## 🏗️ Architecture & Stack
-* **Core Language / Runtime:** [e.g., Python 3.11 / Node.js 20]
-* **Models Used:** [e.g., `gpt-4o`, `claude-3-5-sonnet`, `llama-3-8b`]
-* **Orchestration / Frameworks:** [e.g., LangChain, LlamaIndex, FastAPI]
-* **Data Stores:** [e.g., PostgreSQL, Pinecone, S3]
+---
 
-## 🚀 Quickstart
+## 📋 System Overview
 
-### Prerequisites
-* [Runtime/Tool 1, e.g., Python 3.11+]
-* [API Keys required, e.g., `OPENAI_API_KEY`]
+| Component | Description |
+| :--- | :--- |
+| **AI Model** | GPT-Based Large Language Model |
+| **Users** | Customers and Support Agents |
+| **Data Sources** | FAQ Database, Product Catalog |
+| **Output** | Customer Support Responses |
 
-### Installation
-```bash
-git clone https://github.com[org]/[repo].git
-cd [repo]
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+---
 
-### Configuration
-Copy the example environment file and populate your credentials:
-```bash
-cp .env.example .env
-```
+## ⚠️ Threat Matrix
 
-### Running Locally
-```bash
-python src/main.py
-```
+| Threat | Risk Level | Mitigation |
+| :--- | :---: | :--- |
+| **Prompt Injection** | 🔴 **High** | Input Validation |
+| **Data Disclosure** | 🟡 **Medium** | Output Monitoring |
+| **Data Poisoning** | 🟡 **Medium** | Data Source Review |
+
+> **Key Finding:** **Prompt Injection** is the highest identified risk and requires priority remediation.
+
+---
+
+## 🛡️ Security Controls
+
+- [x] **Control 1: Input Validation** — Sanitizes and filters incoming user prompts before LLM processing.
+- [x] **Control 2: Output Monitoring** — Inspects model responses to prevent sensitive data leakage.
+- [x] **Control 3: Access Controls** — Enforces role-based permissions across customers, support agents, and underlying data stores.
+- [x] **Control 4: Audit Logging** — Records prompt/response interactions and system events for traceability.
+
+---
+
+## 📊 Risk Assessment
+
+| Area | Rating |
+| :--- | :---: |
+| **Confidentiality** | 🟡 Medium |
+| **Integrity** | 🟡 Medium |
+| **Availability** | 🟢 Low |
+| **Overall Risk** | 🟡 **Moderate** |
+
+---
+
+## 🚀 Recommendations
+
+1. **Improve prompt filtering capabilities** to strengthen defenses against adversarial prompt injection.
+2. **Expand monitoring coverage** across real-time model inputs, outputs, and anomalous usage patterns.
+3. **Conduct regular security reviews** including periodic red-teaming and data source audits.
+4. **Strengthen governance controls** by maintaining updated AI-BOM records and incident response procedures.
+
+
+
 
 ## 🛡️ AI Governance & Safety
 * **Bill of Materials:** Full component lineage is tracked in [`ai_bom.json`](./ai_bom.json).
 * **Guardrails:** [Describe input/output filtering, PII redaction, or human-in-the-loop controls.]
 * **Known Limitations:** [Document hallucination risks, rate limits, or unsupported edge cases.]
 
-## 🧪 Testing & Linting
-```bash
-ruff check .
-pytest tests/
-```
 
 ## 📄 License
 Distributed under the [MIT / Apache 2.0 / Proprietary] License. See `LICENSE` for more information.
