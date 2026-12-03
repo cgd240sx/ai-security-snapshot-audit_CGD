@@ -67,3 +67,7 @@ pytest tests/
 
 ## 📄 License
 Distributed under the [MIT / Apache 2.0 / Proprietary] License. See `LICENSE` for more information.
+
+
+
+AI-assisted tools were used to support the development of this project. All outputs were reviewed, validated, and edited by the student prior to submission. The student accepts responsibility for the accuracy and completeness of the final deliverables. *
