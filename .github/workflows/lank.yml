@@ -1,36 +1,56 @@
-# This is a basic workflow to help you get started with Actions
+name: Code & AI-BOM Lint
 
-name: CI
-
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
-    branches: [ "main" ]
+    branches: [ main, develop ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ main ]
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
-
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
+  lint-and-validate:
     runs-on: ubuntu-latest
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
+      - name: Install linters
         run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+          python -m pip install --upgrade pip
+          pip install ruff yamllint check-jsonschema
+
+      - name: Lint Python code (Ruff)
+        run: |
+          if ls *.py **/*.py 1> /dev/null 2>&1; then
+            ruff check .
+            ruff format --check .
+          else
+            echo "No Python files found, skipping Ruff."
+          fi
+
+      - name: Validate JSON & AI-BOM syntax
+        run: |
+          python -m json.tool ai_bom.json > /dev/null
+          echo "ai_bom.json is valid JSON."
+
+      - name: Check required AI-BOM fields
+        run: |
+          python -c "
+          import json, sys
+          with open('ai_bom.json') as f:
+              data = json.load(f)
+          required = ['bomFormat', 'metadata', 'models', 'datasets']
+          missing = [k for k in required if k not in data]
+          if missing:
+              print(f'Missing required AI-BOM keys: {missing}')
+              sys.exit(1)
+          print('All required AI-BOM top-level keys present.')
+          "
+
+      - name: Lint YAML workflows
+        run: yamllint -d "{extends: relaxed, rules: {line-length: disable}}" .github/workflows/
